@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compras MP - GTools</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar (Shared) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-utensils text-gold"></i>
+                    <span>GTools</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="ventas.html" class="nav-item">
+                    <i class="fa-solid fa-cash-register"></i>
+                    Ventas Diarias
+                </a>
+                <a href="compras.html" class="nav-item active">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Compras (MP)
+                </a>
+                <a href="personal.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    Costes Personal
+                </a>
+                <a href="escandallos.html" class="nav-item">
+                    <i class="fa-solid fa-book-open"></i>
+                    Escandallos
+                </a>
+                <a href="inventario.html" class="nav-item">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    Inventario
+                </a>
+                <div style="margin-top: 2rem; padding: 0 0.75rem; font-size: 0.7rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05rem;">
+                    ADMINISTRACIÓN
+                </div>
+                <a href="#analisis" class="nav-item">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    Análisis Anual
+                </a>
+                <a href="#balance" class="nav-item">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    Balance Anual
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    Configuración
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="tenant-switcher">
+                    <i class="fa-solid fa-shop"></i>
+                    <span>Restaurante El Celler</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 0.5rem;"></i>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="btn-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                        <div style="font-size: 0.85rem; font-weight: 600;">Joan Roca</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="page-header" style="display: flex; justify-content: space-between; align-items: end;">
+                    <div>
+                        <h1 class="page-title">Compras y Mercancías</h1>
+                        <p style="color: var(--text-secondary);">Control de facturas de proveedores y gasto en materia prima.</p>
+                    </div>
+                    <button class="tenant-switcher bg-gold" style="color: white; border: none; font-weight: 600;">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> Subir Factura
+                    </button>
+                </div>
+
+                <!-- Purchases Metrics -->
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="stat-label">Gasto Acumulado (Mes)</div>
+                        <div class="stat-value">15.240€</div>
+                        <div class="stat-trend trend-down">
+                            <i class="fa-solid fa-arrow-up"></i> 8% vs previsión
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Ratio Food Cost MP</div>
+                        <div class="stat-value">31.2%</div>
+                        <div class="stat-trend trend-up">
+                            <i class="fa-solid fa-check"></i> En rango seguro
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Facturas Pendientes</div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-trend" style="color: var(--warning);">
+                            <i class="fa-solid fa-clock"></i> Revisión requerida
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Purchases Table -->
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Últimas Compras</h3>
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                        <thead>
+                            <tr style="text-align: left; border-bottom: 2px solid var(--border-color); color: var(--text-secondary);">
+                                <th style="padding: 1rem 0;">Nº Factura</th>
+                                <th style="padding: 1rem 0;">Proveedor</th>
+                                <th style="padding: 1rem 0;">Categoría</th>
+                                <th style="padding: 1rem 0;">Importe</th>
+                                <th style="padding: 1rem 0; text-align: right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid var(--border-color); transition: background 0.2s;" onmouseover="this.style.background='var(--bg-main)'" onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem 0;">#FAC-2026-001</td>
+                                <td style="padding: 1rem 0;">Makro S.A.</td>
+                                <td style="padding: 1rem 0;"><span style="background: #e9ecef; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem;">BEBIDAS</span></td>
+                                <td style="padding: 1rem 0; font-weight: 600;">840,20€</td>
+                                <td style="padding: 1rem 0; text-align: right;"><i class="fa-solid fa-eye" style="color: var(--text-secondary); cursor: pointer; margin-right: 1rem;"></i><i class="fa-solid fa-ellipsis-vertical" style="color: var(--text-secondary); cursor: pointer;"></i></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid var(--border-color); transition: background 0.2s;" onmouseover="this.style.background='var(--bg-main)'" onmouseout="this.style.background='transparent'">
+                                <td style="padding: 1rem 0;">#FAC-2026-002</td>
+                                <td style="padding: 1rem 0;">Carnes Selección</td>
+                                <td style="padding: 1rem 0;"><span style="background: #e9ecef; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem;">MATERIA PRIMA</span></td>
+                                <td style="padding: 1rem 0; font-weight: 600;">1.450,00€</td>
+                                <td style="padding: 1rem 0; text-align: right;"><i class="fa-solid fa-eye" style="color: var(--text-secondary); cursor: pointer; margin-right: 1rem;"></i><i class="fa-solid fa-ellipsis-vertical" style="color: var(--text-secondary); cursor: pointer;"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quick Action Button -->
+    <button class="fab" id="quickActionBtn" title="Atajo Rápido (CMD+K)">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <script src="main.js"></script>
+</body>
+</html>

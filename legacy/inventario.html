@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario y Stock - GTools</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-utensils text-gold"></i>
+                    <span>GTools</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="ventas.html" class="nav-item">
+                    <i class="fa-solid fa-cash-register"></i>
+                    Ventas Diarias
+                </a>
+                <a href="compras.html" class="nav-item">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Compras (MP)
+                </a>
+                <a href="personal.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    Costes Personal
+                </a>
+                <a href="escandallos.html" class="nav-item">
+                    <i class="fa-solid fa-book-open"></i>
+                    Escandallos
+                </a>
+                <a href="inventario.html" class="nav-item active">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    Inventario
+                </a>
+                <div style="margin-top: 2rem; padding: 0 0.75rem; font-size: 0.7rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05rem;">
+                    ADMINISTRACIÓN
+                </div>
+                <a href="#analisis" class="nav-item">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    Análisis Anual
+                </a>
+                <a href="#balance" class="nav-item">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    Balance Anual
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    Configuración
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="tenant-switcher" id="tenantSwitcher">
+                    <i class="fa-solid fa-shop"></i>
+                    <span id="currentTenantName">Restaurante El Celler</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 0.5rem;"></i>
+                    
+                    <div class="tenant-dropdown" id="tenantDropdown">
+                        <div class="tenant-item active" data-name="Restaurante El Celler">
+                            <div class="tenant-item-info"><span class="tenant-name">Restaurante El Celler</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="btn btn-icon">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                        <div style="font-size: 0.85rem; font-weight: 600;">Joan Roca</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="page-header" style="display: flex; justify-content: space-between; align-items: end;">
+                    <div>
+                        <h1 class="page-title">Gestión de Inventario</h1>
+                        <p style="color: var(--text-secondary);">Control de existencias y discrepancias (Teórico vs Real).</p>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-outline"><i class="fa-solid fa-file-export"></i> Exportar</button>
+                        <button class="btn btn-primary"><i class="fa-solid fa-clipboard-check"></i> Iniciar Conteo</button>
+                    </div>
+                </div>
+
+                <!-- Inventory Metrics -->
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="stat-label">Valor Total Almacén</div>
+                        <div class="stat-value">8.420,50€</div>
+                        <div class="stat-trend trend-down">
+                            <i class="fa-solid fa-arrow-down"></i> -2% vs mes pasado
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Alertas de Stock Bajo</div>
+                        <div class="stat-value" style="color: var(--danger);">12</div>
+                        <div class="stat-trend trend-down">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Requiere pedido urgente
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="stat-label">Último Inventario</div>
+                        <div class="stat-value">22 Mar</div>
+                        <div class="stat-trend">
+                            <i class="fa-solid fa-calendar-check"></i> Hace 4 días
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h3 style="margin: 0;">Existencias Actuales</h3>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <input type="text" class="form-control" placeholder="Buscar producto..." style="max-width: 250px;">
+                            <select class="form-control" style="max-width: 150px;">
+                                <option>Todas las categorías</option>
+                                <option>Bebidas</option>
+                                <option>Frescos</option>
+                                <option>Secos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Stock Teórico</th>
+                                <th>Unidad</th>
+                                <th>Valor Ud.</th>
+                                <th>Estado</th>
+                                <th style="text-align: right;">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 600;">Vino Rioja Reserva</td>
+                                <td><span class="badge badge-neutral">BEBIDAS</span></td>
+                                <td>24</td>
+                                <td>Botella</td>
+                                <td>12,50€</td>
+                                <td><span class="badge badge-success">ÓPTIMO</span></td>
+                                <td style="text-align: right;"><i class="fa-solid fa-pen-to-square" style="cursor: pointer; color: var(--text-secondary);"></i></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600;">Solomillo de Ternera</td>
+                                <td><span class="badge badge-neutral">FRESCOS</span></td>
+                                <td>4.2</td>
+                                <td>Kg</td>
+                                <td>18,90€</td>
+                                <td><span class="badge badge-danger">CRÍTICO</span></td>
+                                <td style="text-align: right;"><i class="fa-solid fa-pen-to-square" style="cursor: pointer; color: var(--text-secondary);"></i></td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 600;">Aceite Oliva Virgen Extra</td>
+                                <td><span class="badge badge-neutral">SECOS</span></td>
+                                <td>15</td>
+                                <td>Litros</td>
+                                <td>8,50€</td>
+                                <td><span class="badge badge-warning">REVISAR</span></td>
+                                <td style="text-align: right;"><i class="fa-solid fa-pen-to-square" style="cursor: pointer; color: var(--text-secondary);"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quick Action Button -->
+    <button class="fab" id="quickActionBtn">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <!-- Quick Modal Form (Synced) -->
+    <div class="modal-overlay" id="quickModal">
+        <div class="modal" style="max-width: 450px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 id="modalTitle">Nuevo Registro Rápido</h3>
+                <button id="closeModal" class="btn btn-icon" style="font-size: 1rem;"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div style="display: flex; gap: 0.5rem; background: var(--bg-main); padding: 0.25rem; border-radius: var(--radius-sm); margin-bottom: 2rem;">
+                <button class="btn btn-outline active-type" id="typeIncome" style="flex: 1; border: none; font-size: 0.8rem; background: var(--success); color: white;">
+                    <i class="fa-solid fa-arrow-trend-up"></i> Ingreso
+                </button>
+                <button class="btn btn-outline" id="typeExpense" style="flex: 1; border: none; font-size: 0.8rem; color: var(--text-secondary);">
+                    <i class="fa-solid fa-arrow-trend-down"></i> Gasto
+                </button>
+            </div>
+            <form id="quickTransactionForm">
+                <div class="form-group"><label>Concepto / Referencia</label><input type="text" class="form-control" required></div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group"><label>Importe (€)</label><input type="number" step="0.01" class="form-control" required></div>
+                    <div class="form-group"><label>Fecha</label><input type="date" class="form-control" id="todayDate"></div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Guardar Transacción</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>

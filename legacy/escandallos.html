@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escandallos - GTools</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-utensils text-gold"></i>
+                    <span>GTools</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+                <a href="ventas.html" class="nav-item">
+                    <i class="fa-solid fa-cash-register"></i>
+                    Ventas Diarias
+                </a>
+                <a href="compras.html" class="nav-item">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Compras (MP)
+                </a>
+                <a href="personal.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    Costes Personal
+                </a>
+                <a href="escandallos.html" class="nav-item active">
+                    <i class="fa-solid fa-book-open"></i>
+                    Escandallos
+                </a>
+                <a href="inventario.html" class="nav-item">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    Inventario
+                </a>
+                <div style="margin-top: 2rem; padding: 0 0.75rem; font-size: 0.7rem; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.05rem;">
+                    ADMINISTRACIÓN
+                </div>
+                <a href="#analisis" class="nav-item">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    Análisis Anual
+                </a>
+                <a href="#balance" class="nav-item">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    Balance Anual
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    Configuración
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="tenant-switcher">
+                    <i class="fa-solid fa-shop"></i>
+                    <span>Restaurante El Celler</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 0.5rem;"></i>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                        <div style="font-size: 0.85rem; font-weight: 600;">Joan Roca</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-container">
+                <div class="page-header" style="display: flex; justify-content: space-between; align-items: end;">
+                    <div>
+                        <h1 class="page-title">Escandallos y Recetario</h1>
+                        <p style="color: var(--text-secondary);">Ingeniería de menú y cálculo de márgenes reales.</p>
+                    </div>
+                    <button class="btn-primary"><i class="fa-solid fa-plus"></i> Crear Nuevo Escandallo</button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                    <!-- List of Recipes -->
+                    <div class="card">
+                        <h3 style="margin-bottom: 1.5rem;">Recetas Registradas</h3>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                            <thead>
+                                <tr style="text-align: left; border-bottom: 2px solid var(--border-color); color: var(--text-secondary);">
+                                    <th style="padding: 1rem 0;">Plato</th>
+                                    <th style="padding: 1rem 0;">Coste Teórico</th>
+                                    <th style="padding: 1rem 0;">PVP Sugerido</th>
+                                    <th style="padding: 1rem 0;">Margen</th>
+                                    <th style="padding: 1rem 0; text-align: right;">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom: 1px solid var(--border-color); cursor: pointer;">
+                                    <td style="padding: 1rem 0; font-weight: 600;">Solomillo al Whisky</td>
+                                    <td style="padding: 1rem 0;">4,50€</td>
+                                    <td style="padding: 1rem 0;">18,50€</td>
+                                    <td style="padding: 1rem 0; color: var(--success); font-weight: 700;">75%</td>
+                                    <td style="padding: 1rem 0; text-align: right;"><i class="fa-solid fa-check-circle" style="color: var(--success);"></i></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color); background: var(--accent-gold-light);">
+                                    <td style="padding: 1rem 0; font-weight: 600;">Arroz con Bogavante</td>
+                                    <td style="padding: 1rem 0;">12,20€</td>
+                                    <td style="padding: 1rem 0;">28,00€</td>
+                                    <td style="padding: 1rem 0; color: var(--warning); font-weight: 700;">56%</td>
+                                    <td style="padding: 1rem 0; text-align: right;"><i class="fa-solid fa-circle-exclamation" style="color: var(--warning);"></i></td>
+                                </tr>
+                                <tr style="border-bottom: 1px solid var(--border-color);">
+                                    <td style="padding: 1rem 0; font-weight: 600;">Tarta de Queso</td>
+                                    <td style="padding: 1rem 0;">1,10€</td>
+                                    <td style="padding: 1rem 0;">7,50€</td>
+                                    <td style="padding: 1rem 0; color: var(--success); font-weight: 700;">85%</td>
+                                    <td style="padding: 1rem 0; text-align: right;"><i class="fa-solid fa-check-circle" style="color: var(--success);"></i></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Recipe Details (Sidebar within page) -->
+                    <div class="card" style="border-left: 4px solid var(--accent-gold);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                            <h3 style="margin: 0;">Detalle: Arroz con Bogavante</h3>
+                            <i class="fa-solid fa-pen-to-square" style="color: var(--text-secondary); cursor: pointer;"></i>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Coste calculado a partir de precios medios de compra.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>Bogavante (400g)</span>
+                                <span style="font-weight: 600;">8,50€</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>Arroz Bomba (100g)</span>
+                                <span style="font-weight: 600;">0,35€</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>Fumet Casero (200ml)</span>
+                                <span style="font-weight: 600;">1,20€</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; border-bottom: 1px dashed var(--border-color); padding-bottom: 0.5rem;">
+                                <span>Otros (Aceite, Sal, Ñora)</span>
+                                <span style="font-weight: 600;">2,15€</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1rem; color: var(--accent-red);">
+                                <span>COSTE TOTAL PLATO</span>
+                                <span>12,20€</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 2rem; padding: 1rem; background: var(--bg-main); border-radius: var(--radius-sm); font-size: 0.85rem;">
+                            <div style="color: var(--warning); font-weight: 600; margin-bottom: 0.5rem;">
+                                <i class="fa-solid fa-triangle-exclamation"></i> Alerta de Margen
+                            </div>
+                            Tu objetivo es 67%. Si quieres mantenerlo, el PVP debería ser **36,90€**.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quick Action Button -->
+    <button class="fab" id="quickActionBtn" title="Atajo Rápido (CMD+K)">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <script src="main.js"></script>
+</body>
+</html>
